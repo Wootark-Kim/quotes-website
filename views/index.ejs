@@ -1,0 +1,58 @@
+<%- include("partials/header.ejs") %>
+<body>
+	<header>
+		<h1> Quote Finder </h1>
+	</header>
+	<br>
+		<form method="GET" action="/searchByKeyword">
+			Keyword: <input type="text" name="keyword">
+			<button type="submit"> Search by Keyword </button>
+		</form>
+
+		<br>
+		<hr>
+		<br>
+
+		<form action="/searchByAuthor">
+     		<select name="authorId">
+				<% for (author of authors) { %>
+					<option value="<%=author.authorId%>">
+						<%=author.firstName%> <%=author.lastName%>
+					</option>
+				<% } %>
+     		</select>
+     		<button>Search by Author</button>
+   		</form>
+
+		<br>
+		<hr>
+		<br>
+
+		<form action="/searchByCategory">
+     		<select name="category">
+				<% for (cat of categories) { %>
+					<option value="<%=cat.category%>">
+						<%= cat.category %> 
+					</option>
+				<% } %>
+     		</select>
+     		<button>Search by Category</button>
+   		</form>
+
+		<br>
+		<hr>
+		<br>
+
+		<form method="GET" action="/searchByLikes">
+			Enter range of Likes: 
+			<input type="number" name="minLikes" placeholder="Minimum Likes">
+			<input type="number" name="maxLikes" placeholder="Maximum Likes"> <br>
+			(If either is left blank, no quotes will be returned)
+			<br>
+			<button type="submit"> Search by Likes Range </button>
+		</form>
+
+<%- include("partials/footer.ejs") %>
+</body>
+
+
